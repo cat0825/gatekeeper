@@ -1,0 +1,34 @@
+# 预渲染的 session 片段：含本机真实命令原文与家目录路径，不入库。
+# clone 下来自己跑 `node tools/build-app.mjs` 从本机语料重新生成。
+out/app-data/
+out/Gatekeeper.app/
+
+# 生成物：可由 tools/ 重新产出
+out/*.html
+out/*.pdf
+out/*.mp4
+out/*.png
+out/subset/
+
+# 编译产物
+app/Gatekeeper
+app/*.o
+*.dSYM/
+
+# 依赖（软链到 remotion-starter；无斜杠才能匹配软链本身）
+node_modules
+package-lock.json
+bun.lock
+
+# 本机缓存
+.DS_Store
+
+# Remotion 探索期草稿：白底工程蓝图 4 版 + 暗色迭代，已被现在的暗色仪表盘取代。
+# 留在本地作对比，不入库 —— 它们会让人误解 Gatekeeper 是个视频项目。
+src/
+remotion.config.ts
+tsconfig.json
+public/
+
+# 讨论期草稿，已被 GOAL.md 取代（两者会互相矛盾）
+PLAN.md

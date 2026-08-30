@@ -1,0 +1,17 @@
+{
+  "name": "gatekeeper",
+  "version": "1.0.0",
+  "description": "以 session_id 为边界可视化 AI coding agent 的门禁判定",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "scan": "node tools/gatekeeper-scan.mjs --examples",
+    "build:report": "node tools/build-gatekeeper.mjs",
+    "build:app-data": "node tools/build-app.mjs",
+    "build:app": "./app/package.sh",
+    "test": "node --test tools/test/policy-engine.test.mjs"
+  }
+}
