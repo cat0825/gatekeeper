@@ -846,6 +846,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.titlebarAppearsTransparent = true
         window.backgroundColor = NSColor(srgbRed: 0.071, green: 0.071, blue: 0.071, alpha: 1)
         window.contentViewController = c
+        // 顺序要紧：赋 contentViewController 会让窗口缩到 controller.view 的固有尺寸，
+        // 而 MainController 的 view 没有固有尺寸 —— 实测窗口塌成 293×64 pt。
+        // 所以 setFrame 必须在赋 controller 之后。
+        window.setContentSize(NSSize(width: 1280, height: 860))
+        window.minSize = NSSize(width: 900, height: 600)
         window.center()
         window.makeKeyAndOrderFront(nil)
 
